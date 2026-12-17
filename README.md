@@ -2,6 +2,16 @@
 
 This project evaluates whether a large language model can help route consumer complaints filed with the Consumer Financial Protection Bureau (CFPB) by suggesting an Issue from the complaint form. Using 2,950 held-out complaint narratives, we ask how often zero-shot Claude Sonnet 5.5 matches the Issue selected by the consumer compared with a trained TF-IDF and logistic regression classifier given the same Issue menu. We also test whether model disagreement and low confidence can identify complaints that should go to a human reviewer before routing.
 
+## Highlights
+- **Menus from the source:** parsed the CFPB complaint form PDF so each complaint only gets its valid Issue options.
+- **Scale:** labeled 2,950 held-out complaints in one Claude Batch API run for $7.58.
+- **Accuracy:** 66.0% match with the consumer's Issue, vs. 60.3% for a TF-IDF classifier.
+- **Prompt testing:** compared three versions; detailed rules and Issue definitions beat adding examples.
+- **Model choice:** chose Sonnet over Opus, which showed no accuracy gain at more than twice the cost.
+- **Human check:** two raters reviewed a sample against both the model's and the consumer's choices.
+- **Fairness:** disparate impact ratio of 1.01 for older Americans and servicemembers; error rates still vary by product.
+- **Governance:** a back-tested review rule flags 26% of complaints and catches 48% of mismatches.
+
 ## Key findings
 
 On 2,950 held-out CFPB complaints, Classifier A achieved 48.14% accuracy, Classifier B achieved 60.31%, and Claude Sonnet achieved 66.03%. Sonnet led Classifier B by 5.73 percentage points. The final human-review rule flagged 773 complaints (26.2%) and caught 480 of the 1,002 cases where Sonnet differed from the recorded Issue.
